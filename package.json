@@ -1,0 +1,14 @@
+{
+  "name": "resume-job-matcher",
+  "version": "1.0.0",
+  "description": "ATS Resume-Job Description Matcher with keyword analysis, scoring, certification suggestions, and YouTube resources",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "pdf-parse": "^1.1.1"
+  }
+}

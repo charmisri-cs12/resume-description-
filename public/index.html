@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume-Job Matcher | ATS Score Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge">ATS Resume Analyzer</div>
+      <h1>Resume — Job Description Matcher</h1>
+      <p class="hero-sub">Paste your resume and a job description to get your ATS compatibility score, keyword analysis, skill gap report, free certifications, and YouTube resources</p>
+    </div>
+  </header>
+
+  <!-- Input Section -->
+  <section class="input-section">
+    <div class="container">
+      <div class="input-grid">
+        <div class="input-panel">
+          <div class="panel-label">📄 Your Resume</div>
+          <div class="file-upload-area" id="fileDropZone">
+            <input type="file" id="resumeFile" accept=".pdf,.doc,.docx,.txt" hidden />
+            <div class="file-upload-content" id="fileUploadContent">
+              <div class="file-icon">📎</div>
+              <p class="file-main-text">Drag & drop your resume here</p>
+              <p class="file-sub-text">or <span class="file-browse" onclick="document.getElementById('resumeFile').click()">browse files</span></p>
+              <p class="file-formats">Supports: PDF, DOC, DOCX, TXT</p>
+            </div>
+            <div class="file-success hidden" id="fileSuccess">
+              <div class="file-icon">✅</div>
+              <p class="file-name" id="fileName"></p>
+              <button class="file-remove" onclick="removeFile(event)">✗ Remove</button>
+            </div>
+          </div>
+          <div class="file-or"><span>OR</span></div>
+          <textarea id="resumeInput" placeholder="Paste your resume text here..."></textarea>
+          <div class="char-count" id="resumeCount">0 words</div>
+        </div>
+        <div class="input-panel">
+          <div class="panel-label">💼 Job Description</div>
+          <textarea id="jdInput" placeholder="Paste the job description here...
+
+Example:
+We are looking for a Full Stack Developer with experience in React, Node.js, TypeScript, PostgreSQL, Docker, and AWS. Must have strong knowledge of REST APIs, Git, CI/CD, and Agile methodologies."></textarea>
+          <div class="char-count" id="jdCount">0 words</div>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:24px;">
+        <button class="analyze-btn" id="analyzeBtn" onclick="analyze()">
+          <span>🔍</span> Analyze Match
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loading -->
+  <div id="loading" class="loading hidden">
+    <div class="spinner"></div>
+    <span>Analyzing your resume against the job description...</span>
+  </div>
+
+  <!-- Results -->
+  <div id="results" class="hidden">
+
+    <!-- ATS Score Hero -->
+    <section class="score-section">
+      <div class="container">
+        <div class="score-card">
+          <div class="score-ring-wrap">
+            <svg class="score-ring" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#2a2a4a" stroke-width="10"/>
+              <circle id="scoreCircle" cx="60" cy="60" r="52" fill="none" stroke="#6c63ff" stroke-width="10"
+                stroke-dasharray="326.73" stroke-dashoffset="326.73" stroke-linecap="round"
+                transform="rotate(-90 60 60)" style="transition: stroke-dashoffset 1.5s ease;"/>
+            </svg>
+            <div class="score-num" id="scoreNum">0</div>
+          </div>
+          <div class="score-info">
+            <h2>ATS Compatibility Score</h2>
+            <div class="score-label" id="scoreLabel">Analyzing...</div>
+            <div class="score-role" id="scoreRole"></div>
+          </div>
+        </div>
+
+        <!-- Score Breakdown -->
+        <div class="breakdown-grid" id="breakdownGrid"></div>
+      </div>
+    </section>
+
+    <!-- Tab Navigation -->
+    <section class="tabs-section">
+      <div class="container">
+        <div class="tab-bar">
+          <button class="tab active" onclick="switchTab('analysis')">📊 Analysis</button>
+          <button class="tab" onclick="switchTab('keywords')">🔑 Keywords</button>
+          <button class="tab" onclick="switchTab('skills')">⚡ Skills</button>
+          <button class="tab" onclick="switchTab('suggestions')">💡 Suggestions</button>
+          <button class="tab" onclick="switchTab('certs')">🎓 Certifications</button>
+          <button class="tab" onclick="switchTab('youtube')">🎬 YouTube</button>
+        </div>
+
+        <!-- Analysis Tab -->
+        <div class="tab-content active" id="tab-analysis">
+          <h2 class="tab-title">How the Comparison Works</h2>
+          <div class="analysis-flow" id="analysisFlow"></div>
+          <div class="stats-grid" id="statsGrid"></div>
+        </div>
+
+        <!-- Keywords Tab -->
+        <div class="tab-content" id="tab-keywords">
+          <h2 class="tab-title">Keyword Analysis</h2>
+          <div class="kw-grid" id="kwGrid"></div>
+        </div>
+
+        <!-- Skills Tab -->
+        <div class="tab-content" id="tab-skills">
+          <h2 class="tab-title">Skill Comparison</h2>
+          <div id="skillsContent"></div>
+        </div>
+
+        <!-- Suggestions Tab -->
+        <div class="tab-content" id="tab-suggestions">
+          <h2 class="tab-title">Improvement Suggestions</h2>
+          <div id="suggestionsContent"></div>
+        </div>
+
+        <!-- Certifications Tab -->
+        <div class="tab-content" id="tab-certs">
+          <h2 class="tab-title">Free Certifications to Bridge Skill Gaps</h2>
+          <div id="certsContent"></div>
+        </div>
+
+        <!-- YouTube Tab -->
+        <div class="tab-content" id="tab-youtube">
+          <h2 class="tab-title">Recommended YouTube Resources</h2>
+          <div id="ytContent"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>Resume-Job Description Matcher — Built with Node.js</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
